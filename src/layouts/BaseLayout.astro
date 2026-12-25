@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import Analytics from '@vercel/analytics/astro';
 import { profile } from '@/data/profile';
 import '@/styles/global.css';
 
@@ -64,6 +65,7 @@ const imageUrl = Astro.site && new URL('/og.png', Astro.site).href;
         }
       }
     </style>
+    <Analytics />
   </head>
   <body class="font-sans text-base leading-relaxed antialiased">
     <a
