@@ -2,6 +2,8 @@
 
 The source of my portfolio site: a home page, three case studies, a CV that prints on one page, and a small live chat you can try.
 
+**Live:** https://iqbalsetiawan.vercel.app
+
 ## Stack
 
 - [Astro](https://astro.build) with static output and TypeScript in strict mode
