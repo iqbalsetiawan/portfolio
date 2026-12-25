@@ -30,7 +30,7 @@ export default function AgentPanel({
         isOnline
       />
 
-      <div className="flex min-h-0 flex-1 flex-col justify-end gap-3 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_1.5rem)] p-4 text-sm">
+      <div className="flex min-h-0 flex-1 flex-col justify-end gap-3 overflow-hidden mask-[linear-gradient(to_bottom,transparent,black_1.5rem)] p-4 text-sm">
         {messages.map(({ id, sender, text }) => (
           <MessageBubble key={id} isOwn={sender === 'agent'}>
             {text}
