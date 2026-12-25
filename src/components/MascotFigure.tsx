@@ -84,9 +84,7 @@ export default function MascotFigure({ expression, className, gaze }: MascotFigu
         <m.g className="fill-canvas" style={gaze ?? {}}>
           <g
             className={
-              hasClosedEye
-                ? undefined
-                : 'origin-center [transform-box:fill-box] motion-safe:animate-blink'
+              hasClosedEye ? undefined : 'origin-center transform-fill motion-safe:animate-blink'
             }
           >
             {isLaughing ? happyLeftEye : openEyes.left}
@@ -106,7 +104,7 @@ export default function MascotFigure({ expression, className, gaze }: MascotFigu
       </g>
       {isConfused && (
         <>
-          <g className="[transform-origin:104px_54px] motion-safe:animate-scratch" fill="none">
+          <g className="origin-[104px_54px] motion-safe:animate-scratch" fill="none">
             <path
               className="stroke-canvas"
               strokeWidth="15"

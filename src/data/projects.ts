@@ -22,7 +22,7 @@ export const featuredProjects: FeaturedProject[] = [
     slug: 'client-websites',
     title: `${figures.clientSites}+ websites for small and medium businesses`,
     client: 'College of Contract Management (UK)',
-    role: 'Front End Developer',
+    role: 'Front End Developer, freelance',
     period: '2026 to present',
     summary: `Production sites in ${figures.siteIndustries}+ industries, in Indonesia and abroad, from build to domain deployment.`,
     stack: stacks.clientSites,

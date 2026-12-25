@@ -32,5 +32,5 @@ export const stats: Stat[] = [
   { count: figures.softwareYears, suffix: '+', label: 'years in software', icon: 'calendar' },
   { count: figures.reactYears, suffix: '+', label: 'years with React', icon: 'atom' },
   { count: figures.clientSites, suffix: '+', label: 'client websites', icon: 'browser' },
-  { count: 4, label: 'industries', icon: 'briefcase' },
+  { count: figures.siteIndustries, suffix: '+', label: 'client industries', icon: 'briefcase' },
 ];

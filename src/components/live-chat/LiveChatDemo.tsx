@@ -36,7 +36,7 @@ export default function LiveChatDemo() {
             </h2>
             <p className="mt-1 text-sm text-pretty">{chatDemo.description}</p>
           </div>
-          <div className="order-2 sm:order-none">
+          <div className="order-2 sm:order-0">
             <VisitorPanel
               messages={messages}
               draft={draft}
@@ -48,7 +48,7 @@ export default function LiveChatDemo() {
               onSend={send}
             />
           </div>
-          <div className="relative order-1 sm:order-none">
+          <div className="relative order-1 sm:order-0">
             <AgentPanel
               messages={messages}
               visitorDraft={draft}

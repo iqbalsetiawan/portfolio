@@ -53,7 +53,7 @@ export default function VisitorPanel({
   };
 
   return (
-    <div className="flex h-88 flex-col rounded-2xl border border-line bg-surface sm:h-112">
+    <div className="flex h-88 flex-col rounded-2xl border border-line bg-surface sm:h-96">
       <PanelHeader title="Visitor" status="You" />
 
       <div
@@ -90,7 +90,7 @@ export default function VisitorPanel({
       <div
         role="group"
         aria-label="Suggested questions"
-        className="flex shrink-0 gap-2 overflow-x-auto overscroll-x-contain [mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%-1rem),transparent)] px-4 pt-1 pb-3 sm:flex-col sm:items-start sm:overflow-visible sm:[mask-image:none]"
+        className="flex shrink-0 gap-2 overflow-x-auto overscroll-x-contain mask-[linear-gradient(to_right,transparent,black_1rem,black_calc(100%-1rem),transparent)] px-4 pt-1 pb-3"
       >
         {suggestions.map((question, index) => (
           <button

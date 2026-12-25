@@ -30,10 +30,13 @@ import ThemeToggle from './ThemeToggle.astro';
     <div class="flex items-center gap-2">
       <ThemeToggle />
       <a
-        href="/cv"
+        href={profile.resumeUrl}
+        target="_blank"
+        rel="noopener"
         class="border-line text-ink hover:border-accent relative before:absolute before:inset-x-0 before:-inset-y-1.5 rounded-full border px-4 py-1.5 text-sm font-medium transition-[border-color,scale] duration-150 ease-out select-none [-webkit-touch-callout:none] active:scale-97"
       >
-        CV
+        Resume
+        <span class="sr-only">(opens in a new tab)</span>
       </a>
       <div data-menu class="sm:hidden">
         <MobileMenu client:media="(max-width: 639px)" />

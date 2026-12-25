@@ -1,6 +1,8 @@
 ---
 import { copy } from '@/data/copy';
 import { education, positions } from '@/data/experience';
+import { profile } from '@/data/profile';
+import ExternalLink from './ExternalLink.astro';
 import Section from './Section.astro';
 ---
 
@@ -23,7 +25,5 @@ import Section from './Section.astro';
     </h3>
     <p class="text-sm leading-6">{education.year}</p>
   </div>
-  <a href="/cv" class="link touch-target mt-5 inline-block py-1 text-sm">
-    {copy.experienceLink}
-  </a>
+  <ExternalLink href={profile.resumeUrl} label={copy.experienceLink} class="mt-5 py-1 text-sm" />
 </Section>

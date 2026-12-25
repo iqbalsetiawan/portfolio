@@ -22,7 +22,7 @@ const person = {
 ---
 
 <BaseLayout
-  title={`${profile.name}, ${profile.title}`}
+  title={`${profile.name} | ${profile.title} (React, TypeScript, Flutter)`}
   description={profile.headline}
   structuredData={person}
 >
@@ -36,6 +36,6 @@ const person = {
     <Contact />
   </main>
   <div class="hidden print:block">
-    <CvDocument titleAs="p" />
+    <CvDocument />
   </div>
 </BaseLayout>

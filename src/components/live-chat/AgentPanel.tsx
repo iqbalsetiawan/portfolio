@@ -21,7 +21,7 @@ export default function AgentPanel({
   return (
     <div
       aria-hidden="true"
-      className="flex h-60 flex-col rounded-2xl border border-line bg-surface sm:h-112"
+      className="flex h-60 flex-col rounded-2xl border border-line bg-surface sm:h-96"
     >
       <PanelHeader
         title="Agent"

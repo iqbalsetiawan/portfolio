@@ -21,7 +21,7 @@ export const positions: Position[] = [
     company: 'PT IDStar Cipta Teknologi',
     note: 'Client: CIMB Niaga',
     highlights: [
-      "Owned the staff loan module of Arjuna, CIMB Niaga's HRMS mobile app: multi-step applications for personal, home, and vehicle loans, with document capture, PDF preview, and a status timeline.",
+      'Owned the staff loan module of Arjuna, CIMB Niaga’s HRMS mobile app: multi-step applications for personal, home, and vehicle loans, with document capture, PDF preview, and a status timeline.',
       'Prepared Android and iOS builds with the security settings required for each penetration testing phase.',
     ],
     stack: stacks.arjuna,

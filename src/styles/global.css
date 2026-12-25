@@ -166,8 +166,13 @@
 @layer base {
   html {
     color-scheme: dark;
+    scrollbar-color: color-mix(in srgb, var(--color-accent) 60%, transparent) transparent;
     scroll-padding-block: 5rem;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
   }
 
   a,

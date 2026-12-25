@@ -1,6 +1,6 @@
 # Portfolio of Iqbal Setiawan
 
-The source of my portfolio site: a home page, three case studies, a CV that prints on one page, and a small live chat you can try.
+The source of my portfolio site: a home page, three case studies, a one-page CV when you print the home page, and a small live chat you can try.
 
 **Live:** https://iqbalsetiawan.vercel.app
 
