@@ -1,0 +1,107 @@
+---
+import { education, positions } from '@/data/experience';
+import { languages, profile, socialLinks } from '@/data/profile';
+import { skillGroups } from '@/data/skills';
+import CvSection from './CvSection.astro';
+
+const contacts = [
+  { label: profile.email, href: `mailto:${profile.email}` },
+  ...socialLinks.map(({ href }) => ({
+    label: href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, ''),
+    href,
+  })),
+];
+---
+
+<article class="cv print:leading-snug">
+  <header class="gap-x-8 sm:flex sm:items-end sm:justify-between print:flex print:items-end print:justify-between">
+    <div>
+      <h1 class="text-ink text-4xl leading-tight font-medium tracking-tight print:tracking-normal">
+        {profile.name}
+      </h1>
+      <p class="mt-1">
+        {profile.title}, {profile.location}
+      </p>
+    </div>
+    <ul class="mt-4 text-sm sm:mt-0 sm:text-right print:mt-0 print:text-right">
+      {contacts.map(({ label, href }) => (
+        <li>
+          <a href={href} class="link inline-block py-1 print:py-0 print:no-underline">
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </header>
+
+  <p class="mt-6 max-w-2xl text-pretty print:mt-3 print:max-w-none">{profile.summary}</p>
+
+  <CvSection title="Experience">
+    <ol class="space-y-8 print:space-y-3">
+      {positions.map(({ period, role, company, note, highlights, stack }) => (
+        <li class="break-inside-avoid">
+          <div class="gap-x-4 lg:flex lg:items-baseline lg:justify-between print:flex print:items-baseline print:justify-between">
+            <h3>
+              <span class="text-ink font-medium">{role}</span>, {company}
+              {note && `, ${note}`}
+            </h3>
+            <p class="shrink-0 text-sm">{period}</p>
+          </div>
+          <ul class="mt-2 list-disc space-y-1 pl-5 print:mt-0.5 print:space-y-0 print:pl-4">
+            {highlights.map((highlight) => (
+              <li class="text-pretty">{highlight}</li>
+            ))}
+          </ul>
+          {stack && <p class="mt-2 text-sm print:mt-0.5">{stack.join(', ')}</p>}
+        </li>
+      ))}
+    </ol>
+  </CvSection>
+
+  <CvSection title="Skills">
+    <dl class="space-y-2 print:space-y-0">
+      {skillGroups.map(({ name, skills }) => (
+        <div class="gap-x-6 sm:grid sm:grid-cols-[11rem_1fr] print:grid print:grid-cols-[11rem_1fr]">
+          <dt>{name}</dt>
+          <dd class="text-ink">{skills.join(', ')}</dd>
+        </div>
+      ))}
+    </dl>
+  </CvSection>
+
+  <div class="gap-x-10 print:grid print:grid-cols-[1fr_auto]">
+    <CvSection title="Education">
+      <p class="text-ink">{education.degree}</p>
+      <p>
+        {education.school}, {education.year}
+      </p>
+    </CvSection>
+    <CvSection title="Languages">
+      <ul>
+        {languages.map(({ name, level }) => (
+          <li>
+            <span class="text-ink">{name}</span>, {level}
+          </li>
+        ))}
+      </ul>
+    </CvSection>
+  </div>
+</article>
+
+<style is:global>
+  @media print {
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    html {
+      font-size: 12px;
+    }
+
+    .cv {
+      width: 210mm;
+      padding: 10mm 15mm;
+    }
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+import { caseStudies } from '@/data/case-studies';
+import { featuredProjects } from '@/data/projects';
+import ExternalLink from './ExternalLink.astro';
+import ProjectImage from './ProjectImage.astro';
+import Section from './Section.astro';
+---
+
+<Section id="work" title="Featured work" layout="stacked">
+  <div class="grid gap-x-4 gap-y-12 sm:grid-cols-2">
+    {featuredProjects.map(
+      ({ slug, title, client, role, period, summary, stack, screenshots, link }) => {
+        const isPair = screenshots.length > 1;
+        const coverSrc = caseStudies[slug].cover?.src;
+        const coverIndex = Math.max(
+          screenshots.findIndex(({ src }) => src === coverSrc),
+          0,
+        );
+        const transitionFor = (index: number) => {
+          const name = `cover-${slug}`;
+          if (coverIndex === 0) return index === 0 ? { name } : undefined;
+          if (index === 0) return { name, on: 'narrow' as const };
+          return index === coverIndex ? { name, on: 'wide' as const } : undefined;
+        };
+        return (
+          <article class:list={['group relative flex flex-col', isPair && 'sm:col-span-2']}>
+            <div class:list={['grid gap-4', isPair && 'sm:grid-cols-2']}>
+              {screenshots.map((screenshot, index) => (
+                <div
+                  class:list={[
+                    'transition-[scale] duration-200 ease-out motion-safe:pointer-fine:group-hover:scale-[1.02]',
+                    index > 0 && 'hidden sm:block',
+                  ]}
+                >
+                  <ProjectImage
+                    screenshot={screenshot}
+                    size="half"
+                    transition={transitionFor(index)}
+                  />
+                </div>
+              ))}
+            </div>
+            <h3 class="text-ink mt-4 text-xl leading-snug font-medium tracking-tight text-balance">
+              <a
+                href={`/work/${slug}`}
+                class="group-hover:text-accent group-active:text-accent transition-colors ease-[ease] after:absolute after:inset-0"
+              >
+                {title}
+              </a>
+            </h3>
+            <p class="mt-1 text-sm">
+              {client}
+              <br />
+              {role}, {period}
+            </p>
+            <p class="text-ink mt-3 max-w-2xl text-pretty">{summary}</p>
+            <p class="mt-2 text-sm">{stack.join(', ')}</p>
+            <p class="mt-auto flex flex-wrap items-center gap-x-4 pt-3 text-sm">
+              <span aria-hidden="true" class="text-accent py-1">
+                Read case study →
+              </span>
+              {link && (
+                <ExternalLink
+                  href={link.href}
+                  class="relative z-1 inline-block min-w-0 py-1 wrap-anywhere"
+                >
+                  {link.label}
+                </ExternalLink>
+              )}
+            </p>
+          </article>
+        );
+      },
+    )}
+  </div>
+</Section>

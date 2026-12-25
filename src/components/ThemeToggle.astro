@@ -1,0 +1,108 @@
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Light theme"
+  aria-pressed="false"
+  class="border-line text-ink hover:border-accent relative before:absolute before:-inset-1.5 grid size-8.5 shrink-0 cursor-pointer touch-manipulation place-items-center rounded-full border transition-[border-color,scale] duration-150 ease-out active:scale-97"
+>
+  <svg
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    class="size-4 fill-none stroke-current stroke-2 in-data-[theme=light]:hidden"
+    stroke-linecap="round"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
+  </svg>
+  <svg
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    class="hidden size-4 fill-none stroke-current stroke-2 in-data-[theme=light]:block"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+  </svg>
+</button>
+
+<script>
+  import { EASE_OUT } from '@/styles/motion';
+
+  type Theme = 'dark' | 'light';
+
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+  const currentTheme = (): Theme => (root.dataset['theme'] === 'light' ? 'light' : 'dark');
+
+  const applyTheme = (theme: Theme) => {
+    root.dataset['theme'] = theme;
+    button?.setAttribute('aria-pressed', String(theme === 'light'));
+    if (themeColor) themeColor.content = themeColor.dataset[theme] ?? themeColor.content;
+  };
+
+  const saveTheme = (theme: Theme) => {
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      return;
+    }
+  };
+
+  let pendingSwitches = 0;
+
+  const spreadFrom = (origin: Element, update: () => void) => {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reducedMotion) {
+      update();
+      return;
+    }
+
+    const { left, top, width, height } = origin.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    root.dataset.themeSwitch = '';
+    pendingSwitches += 1;
+    const transition = document.startViewTransition(update);
+    transition.finished.finally(() => {
+      pendingSwitches -= 1;
+      if (pendingSwitches === 0) delete root.dataset.themeSwitch;
+    });
+    transition.ready.then(
+      () =>
+        root.animate(
+          { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          {
+            duration: 400,
+            easing: `cubic-bezier(${EASE_OUT.join(', ')})`,
+            pseudoElement: '::view-transition-new(root)',
+          },
+        ),
+      () => undefined,
+    );
+  };
+
+  let selected = currentTheme();
+
+  button?.addEventListener('click', ({ detail }) => {
+    selected = selected === 'light' ? 'dark' : 'light';
+    saveTheme(selected);
+    if (detail === 0) applyTheme(selected);
+    else spreadFrom(button, () => applyTheme(selected));
+  });
+
+  window.addEventListener('pageshow', ({ persisted }) => {
+    if (!persisted) return;
+    try {
+      selected = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      applyTheme(selected);
+    } catch {
+      return;
+    }
+  });
+
+  applyTheme(selected);
+</script>

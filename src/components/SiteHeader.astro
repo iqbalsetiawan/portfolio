@@ -1,0 +1,52 @@
+---
+import { navLinks, profile } from '@/data/profile';
+import MobileMenu from './MobileMenu';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="print:hidden border-line/60 bg-canvas z-10 border-b sticky top-0">
+  <div class="site-container flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3">
+    <a
+      href="/"
+      data-home
+      class="text-ink active:text-accent py-1.5 font-medium transition-colors ease-[ease]"
+    >
+      {profile.name}
+    </a>
+    <nav aria-label="Main" class="hidden sm:ml-auto sm:block">
+      <ul class="flex gap-5 text-sm">
+        {navLinks.map(({ label, href }) => (
+          <li>
+            <a
+              href={href}
+              class="hover:text-ink active:text-ink inline-block py-2 transition-colors ease-[ease]"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <ThemeToggle />
+      <a
+        href="/cv"
+        class="border-line text-ink hover:border-accent relative before:absolute before:inset-x-0 before:-inset-y-1.5 rounded-full border px-4 py-1.5 text-sm font-medium transition-[border-color,scale] duration-150 ease-out select-none [-webkit-touch-callout:none] active:scale-97"
+      >
+        CV
+      </a>
+      <div class="sm:hidden">
+        <MobileMenu client:media="(max-width: 639px)" />
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.querySelector<HTMLAnchorElement>('[data-home]')?.addEventListener('click', (event) => {
+    if (location.pathname !== '/' || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    history.replaceState(null, '', location.pathname + location.search);
+    scrollTo({ top: 0 });
+  });
+</script>

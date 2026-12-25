@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import type { Screenshot } from '@/data/types';
+
+interface Props {
+  screenshot: Screenshot;
+  size?: 'full' | 'half';
+  loading?: 'eager' | 'lazy';
+  transition?: { name: string; on?: 'narrow' | 'wide' } | undefined;
+}
+
+const { screenshot, size = 'full', loading = 'lazy', transition } = Astro.props;
+const { src, alt } = screenshot;
+const isHalf = size === 'half';
+const maxWidth = !isHalf && src.width < 1280 ? Math.round(src.width / 1.5) : undefined;
+---
+
+<div
+  class:list={[
+    maxWidth
+      ? 'border-line bg-surface flex justify-center rounded-xl border p-3 sm:p-6'
+      : 'contents',
+  ]}
+>
+  <Image
+    src={src}
+    alt={alt}
+    loading={loading}
+    fetchpriority={loading === 'eager' ? 'high' : 'auto'}
+    widths={[430, 640, 860, 1280, 1728]
+      .filter((width) => width < src.width)
+      .concat(Math.min(1920, src.width))}
+    quality={90}
+    style={[
+      maxWidth && `max-width: ${maxWidth}px`,
+      transition && `--transition-name: ${transition.name}`,
+    ]
+      .filter(Boolean)
+      .join(';')}
+    sizes={
+      isHalf
+        ? '(min-width: 1024px) 424px, (min-width: 672px) 306px, (min-width: 640px) 46vw, calc(100vw - 32px)'
+        : '(min-width: 1024px) 864px, (min-width: 672px) 624px, calc(100vw - 32px)'
+    }
+    class:list={[
+      'border-line w-full rounded-xl border',
+      isHalf && 'aspect-16/10 object-cover object-top-left',
+      transition && '[view-transition-class:cover]',
+      transition && !transition.on && '[view-transition-name:var(--transition-name)]',
+      transition?.on === 'narrow' && 'max-sm:[view-transition-name:var(--transition-name)]',
+      transition?.on === 'wide' && 'sm:[view-transition-name:var(--transition-name)]',
+    ]}
+  />
+</div>

@@ -1,0 +1,68 @@
+---
+import { Font } from 'astro:assets';
+import { profile } from '@/data/profile';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = Astro.site && new URL('/og.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0d0f" data-dark="#0c0d0f" data-light="#fcfcfd" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          const meta = document.querySelector('meta[name="theme-color"]');
+          document.documentElement.dataset.theme = 'light';
+          meta.content = meta.dataset.light;
+        }
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {imageUrl && <meta property="og:image:width" content="1200" />}
+    {imageUrl && <meta property="og:image:height" content="630" />}
+    {imageUrl && <meta property="og:image:alt" content={`${profile.name}, ${profile.title}`} />}
+    <Font cssVariable="--font-schibsted-grotesk" preload />
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+  </head>
+  <body class="font-sans text-base leading-relaxed antialiased">
+    <a
+      href="#main"
+      class="bg-accent text-canvas sr-only print:hidden z-30 rounded-md font-medium focus:px-4 focus:py-2 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+    >
+      Skip to content
+    </a>
+    <slot />
+    <script>
+      document.addEventListener('touchstart', () => {}, { passive: true });
+    </script>
+  </body>
+</html>

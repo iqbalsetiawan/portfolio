@@ -1,0 +1,39 @@
+---
+import type { MonorepoVisual } from '@/data/types';
+
+type Props = Omit<MonorepoVisual, 'kind'>;
+
+const { apps, groups } = Astro.props;
+const packageCount = groups.reduce((total, group) => total + group.packages.length, 0);
+---
+
+<div class="border-line bg-surface rounded-xl border p-4 sm:p-5">
+  <p class="text-sm">{apps.length} apps</p>
+  <ul class="mt-2 flex flex-wrap gap-2">
+    {apps.map((app) => (
+      <li class="border-accent/50 text-ink flex grow basis-32 items-center rounded-lg border px-3 py-2 text-sm leading-5 sm:basis-40">
+        {app}
+      </li>
+    ))}
+  </ul>
+
+  <p aria-hidden="true" class="text-accent my-3 text-center leading-none">
+    ↓
+  </p>
+
+  <p class="text-sm">{packageCount} shared packages</p>
+  <dl class="mt-2 space-y-3">
+    {groups.map(({ name, packages }) => (
+      <div class="grid gap-x-4 gap-y-1 sm:grid-cols-[9rem_1fr]">
+        <dt class="text-xs leading-6">{name}</dt>
+        <dd>
+          <ul class="flex flex-wrap gap-1.5">
+            {packages.map((item) => (
+              <li class="bg-canvas text-ink rounded-md px-2 py-0.5 text-xs leading-5">{item}</li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</div>

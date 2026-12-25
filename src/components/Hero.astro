@@ -1,0 +1,71 @@
+---
+import { profile, stats } from '@/data/profile';
+import LiveChatDemo from './live-chat/LiveChatDemo';
+import StatIcon from './StatIcon.astro';
+---
+
+<section aria-labelledby="hero-title" class="pt-12 sm:pt-20">
+  <p class="text-sm">
+    {profile.title} in {profile.location}
+  </p>
+  <h1
+    id="hero-title"
+    class="text-ink mt-5 text-[2rem] leading-[1.15] font-medium tracking-tight text-pretty sm:text-5xl sm:leading-[1.1] lg:text-[3.375rem]"
+  >
+    {profile.headline}
+  </h1>
+  <div class="mt-10 sm:mt-12">
+    <LiveChatDemo client:load />
+  </div>
+  <div class="mt-14 grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_18rem]">
+    <p class="text-lg text-pretty lg:text-2xl">{profile.intro}</p>
+    <dl class="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-2 lg:content-between lg:gap-x-6 lg:gap-y-5">
+      {stats.map(({ count, suffix = '', label, icon }) => {
+        const formatted = count.toLocaleString('en-US');
+        return (
+          <div class="border-line bg-surface flex flex-col-reverse justify-end rounded-2xl border p-4 lg:border-0 lg:bg-transparent lg:p-0">
+            <dt class="mt-1 text-sm">{label}</dt>
+            <dd class="text-ink flex items-center justify-between gap-2 text-5xl leading-none font-medium tracking-tight tabular-nums lg:text-6xl">
+              <StatIcon name={icon} class="text-accent order-last size-6 shrink-0 lg:hidden" />
+              <span aria-hidden="true">
+                <span data-count={count}>{formatted}</span>
+                <span class="text-accent">{suffix}</span>
+              </span>
+              <span class="sr-only">
+                {formatted}
+                {suffix}
+              </span>
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  </div>
+</section>
+
+<script>
+  import { animate, inView } from 'motion';
+  import { EASE_OUT } from '@/styles/motion';
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const element of document.querySelectorAll<HTMLElement>('[data-count]')) {
+      const show = (current: number) => {
+        element.textContent = Math.round(current).toLocaleString('en-US');
+      };
+      const target = Number(element.dataset.count);
+      const start = target < 10 ? 0 : 10 ** Math.floor(Math.log10(target));
+      show(start);
+      inView(
+        element,
+        () => {
+          animate(start, target, {
+            duration: 1.2,
+            ease: EASE_OUT,
+            onUpdate: show,
+          });
+        },
+        { amount: 'all' },
+      );
+    }
+  }
+</script>

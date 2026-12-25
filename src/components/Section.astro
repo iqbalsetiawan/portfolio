@@ -1,0 +1,28 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  layout?: 'side' | 'stacked';
+}
+
+const { id, title, layout = 'side' } = Astro.props;
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-title`}
+  class:list={[
+    'border-line mt-14 border-t pt-6 sm:mt-16',
+    layout === 'side' && 'lg:grid lg:grid-cols-[11rem_1fr] lg:gap-x-8',
+  ]}
+>
+  <h2
+    id={`${id}-title`}
+    class="text-muted text-xs leading-6 font-medium tracking-widest text-balance uppercase"
+  >
+    {title}
+  </h2>
+  <div class:list={['mt-5', layout === 'side' && 'lg:mt-0']}>
+    <slot />
+  </div>
+</section>

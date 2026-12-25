@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { otherProjects } from '@/data/projects';
+import Section from './Section.astro';
+---
+
+<Section id="other-work" title="Other work">
+  <ul class="space-y-6">
+    {otherProjects.map(({ title, client, role, period, summary, screenshot }) => (
+      <li class="grid grid-cols-[5rem_1fr] gap-x-4 sm:grid-cols-[8rem_1fr] sm:grid-rows-[auto_1fr] sm:gap-x-5">
+        <Image
+          src={screenshot.src}
+          alt={screenshot.alt}
+          widths={[256, 416]
+            .filter((width) => width < screenshot.src.width)
+            .concat(Math.min(640, screenshot.src.width))}
+          sizes="(min-width: 640px) 208px, 128px"
+          quality={90}
+          class="border-line mt-1 aspect-4/3 w-full rounded-lg border object-cover object-top-left sm:row-span-2"
+        />
+        <div>
+          <h3 class="text-ink leading-6 font-medium">{title}</h3>
+          <p class="text-sm">
+            {client}, {role}, {period}
+          </p>
+        </div>
+        <p class="col-span-2 mt-2 text-sm text-pretty sm:col-span-1 sm:col-start-2 sm:mt-1">
+          {summary}
+        </p>
+      </li>
+    ))}
+  </ul>
+</Section>

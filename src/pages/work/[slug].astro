@@ -1,0 +1,107 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import BulletList from '@/components/BulletList.astro';
+import ClientSites from '@/components/ClientSites.astro';
+import ExternalLink from '@/components/ExternalLink.astro';
+import ProjectImage from '@/components/ProjectImage.astro';
+import Section from '@/components/Section.astro';
+import SectionVisual from '@/components/visuals/SectionVisual.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
+import { caseStudies } from '@/data/case-studies';
+import { profile } from '@/data/profile';
+import { featuredProjects } from '@/data/projects';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = () =>
+  featuredProjects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      nextProject: featuredProjects[(index + 1) % featuredProjects.length] ?? project,
+    },
+  }));
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { project, nextProject } = Astro.props;
+const { cover, sites, stack, sections } = caseStudies[project.slug];
+const facts = [
+  { label: 'Client', value: project.client },
+  { label: 'Role', value: project.role },
+  { label: 'Period', value: project.period },
+  { label: 'Stack', value: stack.join(', ') },
+];
+---
+
+<BaseLayout title={`${project.title} | ${profile.name}`} description={project.summary}>
+  <SiteHeader />
+  <main id="main" class="site-container pb-24 sm:pb-32">
+    <article>
+      <header class="pt-10 sm:pt-16">
+        <a href="/#work" class="link inline-block py-1 text-sm">
+          <span aria-hidden="true">←</span> All work
+        </a>
+        <h1 class="text-ink mt-8 text-4xl leading-[1.1] font-medium tracking-tight text-balance sm:text-5xl">
+          {project.title}
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg text-pretty">{project.summary}</p>
+        <dl class="border-line mt-8 space-y-2 border-t pt-6 sm:space-y-3 sm:pt-8">
+          {facts.map(({ label, value }) => (
+            <div class="grid grid-cols-[4.5rem_1fr] gap-x-4 sm:grid-cols-[7rem_1fr] sm:gap-x-6 lg:grid-cols-[11rem_1fr] lg:gap-x-8">
+              <dt class="text-sm leading-6">{label}</dt>
+              <dd class="text-ink">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {project.link && !sites && (
+          <p class="mt-6">
+            <ExternalLink href={project.link.href}>{project.link.label}</ExternalLink>
+          </p>
+        )}
+      </header>
+
+      <div class="mt-12">
+        {cover && (
+          <ProjectImage
+            screenshot={cover}
+            loading="eager"
+            transition={{ name: `cover-${project.slug}` }}
+          />
+        )}
+        {sites && <ClientSites sites={sites} transitionName={`cover-${project.slug}`} />}
+      </div>
+
+      {sections.map(({ id, title, body, detail, points, screenshot, visual }) => (
+        <Section id={id} title={title}>
+          <p class="text-ink text-lg leading-snug text-pretty">{body}</p>
+          {detail && <p class="mt-4 text-pretty">{detail}</p>}
+          {points && (
+            <div class="mt-4">
+              <BulletList items={points} />
+            </div>
+          )}
+          {visual && (
+            <div class="mt-8">
+              <SectionVisual visual={visual} />
+            </div>
+          )}
+          {screenshot && (
+            <div class="mt-8">
+              <ProjectImage screenshot={screenshot} />
+            </div>
+          )}
+        </Section>
+      ))}
+    </article>
+
+    <nav aria-label="Next case study" class="border-line mt-20 border-t pt-8 sm:mt-28">
+      <p class="text-sm">Next case study</p>
+      <a
+        href={`/work/${nextProject.slug}`}
+        class="link mt-2 inline-block text-2xl font-medium tracking-tight text-balance"
+      >
+        {nextProject.title}
+      </a>
+    </nav>
+  </main>
+</BaseLayout>

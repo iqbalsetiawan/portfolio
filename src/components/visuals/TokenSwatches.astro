@@ -1,0 +1,63 @@
+---
+import type { TokensVisual } from '@/data/types';
+
+type Props = Omit<TokensVisual, 'kind'>;
+
+const { before, after, groups, note } = Astro.props;
+const samples = [
+  { label: 'Before', ...before },
+  { label: 'After', ...after },
+];
+---
+
+<div class="grid grid-cols-2 gap-3 sm:gap-4">
+  {samples.map(({ label, canvas, border, contrast }) => (
+    <figure>
+      <div
+        aria-hidden="true"
+        class="border-line space-y-2 rounded-xl border p-3 sm:p-4"
+        style={`background-color: ${canvas}`}
+      >
+        {[1, 2].map(() => (
+          <div class="space-y-2 rounded-lg border bg-white p-3" style={`border-color: ${border}`}>
+            <div class="h-2 w-2/3 rounded-full bg-[#101828]" />
+            <div class="h-2 w-1/2 rounded-full bg-[#8a94a6]" />
+          </div>
+        ))}
+      </div>
+      <figcaption class="mt-2 text-sm">
+        <span class="text-ink font-medium">{label}:</span> card border {contrast}
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<dl class="mt-6 space-y-4">
+  {groups.map(({ name, tokens }) => (
+    <div>
+      <dt class="text-sm">{name}</dt>
+      <dd>
+        <ul class="mt-2 grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-3 sm:gap-x-4">
+          {tokens.map(({ name: token, hex, contrast }) => (
+            <li class="flex items-center gap-2 sm:gap-3">
+              <span
+                aria-hidden="true"
+                class="border-line size-7 shrink-0 rounded-md border sm:size-9"
+                style={`background-color: ${hex}`}
+              />
+              <span class="min-w-0 text-xs leading-5">
+                <span class="text-ink block font-medium wrap-anywhere">{token}</span>
+                <span class="block">
+                  {hex}
+                  {contrast && `, ${contrast}`}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<p class="mt-4 text-sm text-pretty">{note}</p>

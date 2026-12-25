@@ -1,0 +1,28 @@
+---
+import { education, positions } from '@/data/experience';
+import Section from './Section.astro';
+---
+
+<Section id="experience" title="Experience">
+  <ol class="space-y-4">
+    {positions.map(({ period, role, company, note, stack }) => (
+      <li class="grid gap-x-6 sm:grid-cols-[1fr_auto]">
+        <h3 class="leading-6">
+          <span class="text-ink font-medium">{role}</span>, {company}
+          {note && `, ${note}`}
+        </h3>
+        <p class="text-sm leading-6">{period}</p>
+        {stack && <p class="text-sm sm:col-span-2">{stack.join(', ')}</p>}
+      </li>
+    ))}
+  </ol>
+  <div class="mt-4 grid gap-x-6 sm:grid-cols-[1fr_auto]">
+    <h3 class="leading-6 text-pretty">
+      <span class="text-ink font-medium">{education.degree}</span>, {education.school}
+    </h3>
+    <p class="text-sm leading-6">{education.year}</p>
+  </div>
+  <a href="/cv" class="link mt-5 inline-block py-1 text-sm">
+    What I did in each role
+  </a>
+</Section>

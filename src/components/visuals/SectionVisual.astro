@@ -1,0 +1,14 @@
+---
+import type { SectionVisual } from '@/data/types';
+import MonorepoMap from './MonorepoMap.astro';
+import TokenSwatches from './TokenSwatches.astro';
+
+interface Props {
+  visual: SectionVisual;
+}
+
+const { visual } = Astro.props;
+---
+
+{visual.kind === 'tokens' && <TokenSwatches {...visual} />}
+{visual.kind === 'monorepo' && <MonorepoMap {...visual} />}
