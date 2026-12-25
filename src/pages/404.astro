@@ -1,0 +1,41 @@
+---
+import MascotFigure from '@/components/MascotFigure';
+import SiteHeader from '@/components/SiteHeader.astro';
+import { copy } from '@/data/copy';
+import { profile } from '@/data/profile';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const { title, reply, body, home, work } = copy.notFound;
+---
+
+<BaseLayout title={`${title} | ${profile.name}`} description={body} isIndexable={false}>
+  <SiteHeader />
+  <main id="main" class="site-container flex flex-col items-center py-16 text-center sm:py-24">
+    <p class="text-ink text-8xl leading-none font-medium tracking-tight tabular-nums sm:text-9xl">
+      4<span class="text-accent">0</span>4
+    </p>
+    <div class="mt-10 flex items-center gap-4">
+      <div class="shrink-0">
+        <MascotFigure expression="confused" className="h-20 -rotate-6" />
+      </div>
+      <h1 class="bg-line text-ink rounded-2xl rounded-bl-sm px-4 py-3 text-left text-lg leading-snug text-balance">
+        {reply}
+      </h1>
+    </div>
+    <p class="mt-8 text-pretty">{body}</p>
+    <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm">
+      <a
+        href="/"
+        class="bg-accent text-canvas touch-target rounded-full px-5 py-2.5 font-medium transition-[scale] duration-150 ease-out active:scale-97"
+      >
+        {home}
+      </a>
+      <a
+        href="/#work"
+        class="border-line text-ink hover:border-accent touch-target rounded-full border px-5 py-2.5 font-medium transition-[border-color,scale] duration-150 ease-out active:scale-97"
+      >
+        {work}
+      </a>
+    </div>
+  </main>
+</BaseLayout>

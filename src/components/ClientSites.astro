@@ -27,7 +27,7 @@ const { sites, transitionName } = Astro.props;
         <BulletList items={points} />
       </div>
       <p class="mt-3 text-sm wrap-anywhere">
-        <ExternalLink href={link.href}>{link.label}</ExternalLink>
+        <ExternalLink href={link.href} label={link.label} />
       </p>
     </li>
   ))}

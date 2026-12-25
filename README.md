@@ -13,7 +13,7 @@ The source of my portfolio site: a home page, three case studies, a CV that prin
 
 ## Decisions
 
-- **Little JavaScript.** Pages are static HTML. React runs in three islands: the chat demo loads with the home page, the contact mascot when it scrolls into view, and the menu only on phones.
+- **Little JavaScript.** Pages are static HTML. React runs in three islands: the chat demo loads once the browser is idle, the contact mascot when it scrolls into view, and the menu only on phones.
 - **Content apart from markup.** All copy about me and my work lives in typed files in `src/data/`.
 - **One mascot, drawn in code.** It is a hand-written SVG, and it plays the agent in the live chat: it watches you type, then types back.
 - **Print is a layout too.** Printing the home page or `/cv` gives a one-page A4 CV, built from the same data as the site.
@@ -34,16 +34,17 @@ src/
 
 ## Commands
 
-Requires Node 22.23.4 or newer, and pnpm.
+Requires Node 22 and pnpm.
 
-| Command        | Does                 |
-| -------------- | -------------------- |
-| `pnpm install` | Install dependencies |
-| `pnpm dev`     | Start the dev server |
-| `pnpm check`   | Type check           |
-| `pnpm format`  | Format with Prettier |
-| `pnpm build`   | Build to `dist/`     |
-| `pnpm preview` | Serve the build      |
+| Command             | Does                         |
+| ------------------- | ---------------------------- |
+| `pnpm install`      | Install dependencies         |
+| `pnpm dev`          | Start the dev server         |
+| `pnpm check`        | Type check                   |
+| `pnpm format`       | Format with Prettier         |
+| `pnpm format:check` | Check formatting             |
+| `pnpm build`        | Type check, build to `dist/` |
+| `pnpm preview`      | Serve the build              |
 
 ## Deployment
 

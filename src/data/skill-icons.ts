@@ -22,8 +22,9 @@ import {
   siVitest,
   type SimpleIcon,
 } from 'simple-icons';
+import type { SkillName } from './types';
 
-export const skillIcons: Record<string, SimpleIcon> = {
+export const skillIcons: Partial<Record<SkillName, SimpleIcon>> = {
   React: siReact,
   TypeScript: siTypescript,
   JavaScript: siJavascript,

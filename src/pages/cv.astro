@@ -2,25 +2,24 @@
 import CvDocument from '@/components/CvDocument.astro';
 import ExternalLink from '@/components/ExternalLink.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
+import { copy } from '@/data/copy';
 import { profile } from '@/data/profile';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title={`CV | ${profile.name}`} description={profile.summary}>
+<BaseLayout title={`CV | ${profile.name}`} description={copy.cvDescription}>
   <SiteHeader />
   <main id="main" class="site-container pb-24 sm:pb-32 print:max-w-none print:p-0">
     <div class="flex flex-wrap items-center gap-x-6 gap-y-3 py-8 text-sm sm:py-12 print:hidden">
       <button
         type="button"
         data-print
-        class="bg-accent text-canvas cursor-pointer touch-manipulation rounded-full px-5 py-2.5 font-medium transition-[scale] duration-150 ease-out active:scale-97"
+        class="bg-accent text-canvas touch-target cursor-pointer touch-manipulation rounded-full px-5 py-2.5 font-medium transition-[scale] duration-150 ease-out active:scale-97"
       >
         Print CV
       </button>
-      <ExternalLink href={profile.resumeUrl} class="inline-block py-1">
-        Full resume (PDF)
-      </ExternalLink>
-      <p>Prints on one A4 page.</p>
+      <ExternalLink href={profile.resumeUrl} label="Full resume (PDF)" class="py-1" />
+      <p>{copy.cvPrintNote}</p>
     </div>
     <CvDocument />
   </main>

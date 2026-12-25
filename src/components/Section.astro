@@ -9,6 +9,7 @@ const { id, title, layout = 'side' } = Astro.props;
 ---
 
 <section
+  data-reveal
   id={id}
   aria-labelledby={`${id}-title`}
   class:list={[
@@ -26,3 +27,24 @@ const { id, title, layout = 'side' } = Astro.props;
     <slot />
   </div>
 </section>
+
+<script>
+  import { inView } from 'motion';
+
+  const [entry] = performance.getEntriesByType('navigation');
+  const isRestored = entry instanceof PerformanceNavigationTiming && entry.type === 'back_forward';
+
+  if (!isRestored && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const section of document.querySelectorAll<HTMLElement>('[data-reveal]')) {
+      if (section.getBoundingClientRect().top < innerHeight) continue;
+      section.dataset['reveal'] = 'pending';
+      inView(
+        section,
+        () => {
+          section.dataset['reveal'] = 'shown';
+        },
+        { margin: '0px 0px -10% 0px' },
+      );
+    }
+  }
+</script>

@@ -116,7 +116,31 @@ export interface Language {
   level: string;
 }
 
+export type SkillName =
+  | 'Ant Design'
+  | 'Astro'
+  | 'CSS'
+  | 'Dart'
+  | 'Flutter'
+  | 'GetX'
+  | 'Git'
+  | 'HTML'
+  | 'JavaScript'
+  | 'MUI'
+  | 'Python'
+  | 'React'
+  | 'React Hook Form'
+  | 'Redux'
+  | 'Selenium'
+  | 'Storybook'
+  | 'Tailwind CSS'
+  | 'TanStack Query'
+  | 'TypeScript'
+  | 'Vite'
+  | 'Vitest'
+  | 'Zustand';
+
 export interface SkillGroup {
   name: string;
-  skills: string[];
+  skills: SkillName[];
 }

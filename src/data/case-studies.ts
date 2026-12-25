@@ -1,32 +1,15 @@
-import arjuna from '@/assets/work/arjuna.webp';
 import arraAdvertising from '@/assets/work/arra-advertising.webp';
 import drivePlus from '@/assets/work/drive-plus.webp';
 import emildonCrmContact from '@/assets/work/emildon-crm-contact.webp';
-import emildonCrm from '@/assets/work/emildon-crm.webp';
-import emildonLiveChat from '@/assets/work/emildon-livechat.webp';
-import garudaRenewables from '@/assets/work/garuda-renewables.webp';
 import morefine from '@/assets/work/morefine.webp';
+import { figures } from './figures';
+import { garudaLink, screenshots, stacks } from './shared';
 import type { CaseStudy, FeaturedSlug } from './types';
 
 export const caseStudies: Record<FeaturedSlug, CaseStudy> = {
   emildon: {
-    cover: {
-      src: emildonCrm,
-      alt: 'Emildon CRM contact page showing labelled emails',
-    },
-    stack: [
-      'React 19',
-      'TypeScript',
-      'Vite',
-      'Turborepo',
-      'Zustand',
-      'TanStack Query',
-      'React Hook Form',
-      'HeroUI',
-      'Tailwind CSS',
-      'Storybook',
-      'Vitest',
-    ],
+    cover: screenshots.emildonCrm,
+    stack: stacks.emildon,
     sections: [
       {
         id: 'live-chat',
@@ -37,10 +20,7 @@ export const caseStudies: Record<FeaturedSlug, CaseStudy> = {
           'Agent presence.',
           'Event-driven notifications.',
         ],
-        screenshot: {
-          src: emildonLiveChat,
-          alt: 'Live Chat conversation list and open conversation, with the website widget in front',
-        },
+        screenshot: screenshots.emildonLiveChat,
       },
       {
         id: 'realtime',
@@ -142,11 +122,8 @@ export const caseStudies: Record<FeaturedSlug, CaseStudy> = {
           'Solar savings calculator with a subsidy estimate.',
           'Site survey form that opens WhatsApp with the details filled in.',
         ],
-        link: { label: 'garudarenewables.com', href: 'https://garudarenewables.com/' },
-        screenshot: {
-          src: garudaRenewables,
-          alt: 'Garuda Renewables homepage with a rooftop solar photo and a free quote button',
-        },
+        link: garudaLink,
+        screenshot: screenshots.garudaRenewables,
       },
       {
         name: 'Drive Plus',
@@ -194,7 +171,7 @@ export const caseStudies: Record<FeaturedSlug, CaseStudy> = {
         },
       },
     ],
-    stack: ['Astro', 'TypeScript', 'Tailwind CSS', 'SEO'],
+    stack: stacks.clientSites,
     sections: [
       {
         id: 'template',
@@ -204,16 +181,13 @@ export const caseStudies: Record<FeaturedSlug, CaseStudy> = {
       {
         id: 'delivery',
         title: 'From build to domain',
-        body: 'I take each site from build to domain deployment. So far that is 40+ production sites in 25+ industries, in Indonesia and abroad.',
+        body: `I take each site from build to domain deployment. So far that is ${figures.clientSites}+ production sites in ${figures.siteIndustries}+ industries, in Indonesia and abroad.`,
       },
     ],
   },
   arjuna: {
-    cover: {
-      src: arjuna,
-      alt: 'Three Arjuna screens: My Benefit, Staff Loan, and the loan submission list',
-    },
-    stack: ['Flutter', 'Dart', 'GetX', 'Provider', 'Dio', 'Hive', 'Firebase Cloud Messaging'],
+    cover: screenshots.arjuna,
+    stack: stacks.arjuna,
     sections: [
       {
         id: 'loan-applications',

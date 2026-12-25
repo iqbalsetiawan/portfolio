@@ -1,3 +1,5 @@
+import { figures } from './figures';
+import { stacks } from './shared';
 import type { Position } from './types';
 
 export const positions: Position[] = [
@@ -9,22 +11,9 @@ export const positions: Position[] = [
     highlights: [
       'Build the agent dashboard and embeddable website widget of Emildon Live Chat, with real-time messaging, agent presence, and event-driven notifications.',
       'Build Emildon CRM in the same monorepo: companies and contacts, sales pipelines, activity timelines, inline notes, and reusable table actions.',
-      'Delivered 40+ production websites in 25+ industries on a shared Astro starter template I helped develop.',
+      `Delivered ${figures.clientSites}+ production websites in ${figures.siteIndustries}+ industries on a shared Astro starter template I helped develop.`,
     ],
-    stack: [
-      'React 19',
-      'TypeScript',
-      'Vite',
-      'Turborepo',
-      'Zustand',
-      'TanStack Query',
-      'React Hook Form',
-      'HeroUI',
-      'Tailwind CSS',
-      'Storybook',
-      'Vitest',
-      'Astro',
-    ],
+    stack: [...stacks.emildon, 'Astro'],
   },
   {
     period: 'Jul 2024 to May 2025',
@@ -35,7 +24,7 @@ export const positions: Position[] = [
       "Owned the staff loan module of Arjuna, CIMB Niaga's HRMS mobile app: multi-step applications for personal, home, and vehicle loans, with document capture, PDF preview, and a status timeline.",
       'Prepared Android and iOS builds with the security settings required for each penetration testing phase.',
     ],
-    stack: ['Flutter', 'Dart', 'GetX', 'Provider', 'Dio', 'Hive', 'Firebase Cloud Messaging'],
+    stack: stacks.arjuna,
   },
   {
     period: 'Feb 2024 to Aug 2024',
@@ -43,7 +32,7 @@ export const positions: Position[] = [
     company: 'Hasnur Group',
     note: 'Freelance',
     highlights: [
-      'Learned Flutter on the job and delivered 10+ employee self-service forms, including business trip requests with automatic cost calculation, plus admin screens for master data and users.',
+      `Learned Flutter on the job and delivered ${figures.essForms}+ employee self-service forms, including business trip requests with automatic cost calculation, plus admin screens for master data and users.`,
     ],
     stack: ['Flutter', 'Dart', 'GetX', 'Provider', 'Hive', 'REST API'],
   },
@@ -63,7 +52,7 @@ export const positions: Position[] = [
     role: 'Product Lead',
     company: 'Assist.id',
     highlights: [
-      'Led a cross-functional team of 6 delivering Kamar Medis Enterprise for two dental clinic chains, from requirements and sprint planning to release, while still writing frontend code.',
+      `Led a cross-functional team of ${figures.teamSize} delivering Kamar Medis Enterprise for two dental clinic chains, from requirements and sprint planning to release, while still writing frontend code.`,
     ],
   },
   {
@@ -72,9 +61,9 @@ export const positions: Position[] = [
     company: 'Assist.id',
     highlights: [
       'Built major modules of Kamar Medis, a multi-clinic management web app: registration, outpatient, EMR, pharmacy, cashier, and back office. About 1,400 commits over three years.',
-      'Built 30+ operational and financial reports with cross-clinic filters and charts.',
+      `Built ${figures.reports}+ operational and financial reports with cross-clinic filters and charts.`,
     ],
-    stack: ['React', 'Redux', 'Material UI', 'Formik', 'Yup'],
+    stack: ['React', 'Redux', 'MUI', 'Formik', 'Yup'],
   },
   {
     period: 'Apr 2019 to Jun 2019',

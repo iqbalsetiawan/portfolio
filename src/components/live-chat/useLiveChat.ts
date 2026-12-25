@@ -3,6 +3,7 @@ import { chatTopics, greetingReply } from '@/data/chat';
 import type { Link } from '@/data/types';
 
 export interface ChatMessage {
+  id: number;
   sender: 'visitor' | 'agent';
   text: string;
   link?: Link;
@@ -37,10 +38,15 @@ export function useLiveChat(isActive: boolean) {
     const { answer, link } = nextReply;
     const readTimeout = setTimeout(() => setIsReplying(true), READ_DELAY_MS);
     const sendTimeout = setTimeout(() => {
-      setMessages((current) => [
-        ...current,
-        { sender: 'agent', text: answer, ...(link && { link }) },
-      ]);
+      setMessages((current) => {
+        const reply: ChatMessage = {
+          id: current.length,
+          sender: 'agent',
+          text: answer,
+          ...(link && { link }),
+        };
+        return replyCount === 0 ? [reply, ...current] : [...current, reply];
+      });
       setIsReplying(false);
     }, READ_DELAY_MS + REPLY_TYPING_MS);
 
@@ -51,7 +57,7 @@ export function useLiveChat(isActive: boolean) {
   }, [isActive, nextReply, replyCount]);
 
   const send = (text: string) =>
-    setMessages((current) => [...current, { sender: 'visitor', text }]);
+    setMessages((current) => [...current, { id: current.length, sender: 'visitor', text }]);
 
   return {
     messages,

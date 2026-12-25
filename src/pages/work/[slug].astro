@@ -38,7 +38,7 @@ const facts = [
   <main id="main" class="site-container pb-24 sm:pb-32">
     <article>
       <header class="pt-10 sm:pt-16">
-        <a href="/#work" class="link inline-block py-1 text-sm">
+        <a href="/#work" class="link touch-target inline-block py-1 text-sm">
           <span aria-hidden="true">←</span> All work
         </a>
         <h1 class="text-ink mt-8 text-4xl leading-[1.1] font-medium tracking-tight text-balance sm:text-5xl">
@@ -55,7 +55,7 @@ const facts = [
         </dl>
         {project.link && !sites && (
           <p class="mt-6">
-            <ExternalLink href={project.link.href}>{project.link.label}</ExternalLink>
+            <ExternalLink href={project.link.href} label={project.link.label} />
           </p>
         )}
       </header>
@@ -98,7 +98,7 @@ const facts = [
       <p class="text-sm">Next case study</p>
       <a
         href={`/work/${nextProject.slug}`}
-        class="link mt-2 inline-block text-2xl font-medium tracking-tight text-balance"
+        class="link touch-target mt-2 inline-block text-2xl font-medium tracking-tight text-balance"
       >
         {nextProject.title}
       </a>

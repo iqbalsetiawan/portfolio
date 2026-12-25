@@ -7,6 +7,7 @@ const site = process.env['SITE_URL'];
 
 export default defineConfig({
   ...(site && { site }),
+  trailingSlash: 'never',
   integrations: [react(), ...(site ? [sitemap()] : [])],
   vite: {
     plugins: [tailwindcss()],

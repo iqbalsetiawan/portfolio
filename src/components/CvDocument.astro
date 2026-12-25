@@ -4,6 +4,12 @@ import { languages, profile, socialLinks } from '@/data/profile';
 import { skillGroups } from '@/data/skills';
 import CvSection from './CvSection.astro';
 
+interface Props {
+  titleAs?: 'h1' | 'p';
+}
+
+const { titleAs: Title = 'h1' } = Astro.props;
+
 const contacts = [
   { label: profile.email, href: `mailto:${profile.email}` },
   ...socialLinks.map(({ href }) => ({
@@ -16,9 +22,9 @@ const contacts = [
 <article class="cv print:leading-snug">
   <header class="gap-x-8 sm:flex sm:items-end sm:justify-between print:flex print:items-end print:justify-between">
     <div>
-      <h1 class="text-ink text-4xl leading-tight font-medium tracking-tight print:tracking-normal">
+      <Title class="text-ink text-4xl leading-tight font-medium tracking-tight print:tracking-normal">
         {profile.name}
-      </h1>
+      </Title>
       <p class="mt-1">
         {profile.title}, {profile.location}
       </p>

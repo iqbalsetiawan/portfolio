@@ -1,3 +1,4 @@
+import { figures } from './figures';
 import { profile } from './profile';
 import type { ChatReply, ChatTopic } from './types';
 
@@ -5,6 +6,7 @@ export const chatDemo = {
   title: 'I build live chat. Here is a small one.',
   description:
     'Write as the visitor and watch it arrive on the agent’s side. It runs in your browser, and the answers are preset.',
+  inputHint: 'Typing fills in the first suggested question.',
 };
 
 export const greetingReply: ChatReply = {
@@ -38,8 +40,7 @@ export const chatTopics: ChatTopic[] = [
   },
   {
     question: 'How many websites have you built?',
-    answer:
-      '40+ production sites in 25+ industries, in Indonesia and abroad, on a shared Astro starter template I helped develop.',
+    answer: `${figures.clientSites}+ production sites in ${figures.siteIndustries}+ industries, in Indonesia and abroad, on a shared Astro starter template I helped develop.`,
     link: { label: 'See the client websites', href: '/work/client-websites' },
   },
   {
@@ -56,8 +57,7 @@ export const chatTopics: ChatTopic[] = [
   },
   {
     question: 'Have you led a team?',
-    answer:
-      'Yes. As Product Lead at Assist.id I led a team of 6 delivering Kamar Medis Enterprise for two dental clinic chains, while still writing frontend code.',
+    answer: `Yes. As Product Lead at Assist.id I led a team of ${figures.teamSize} delivering Kamar Medis Enterprise for two dental clinic chains, while still writing frontend code.`,
     link: { label: 'See my experience', href: '/#experience' },
   },
   {

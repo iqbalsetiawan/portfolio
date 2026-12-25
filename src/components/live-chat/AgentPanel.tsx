@@ -27,11 +27,12 @@ export default function AgentPanel({
         title="Agent"
         status={visitorDraft ? 'Visitor is typing' : 'Visitor online'}
         hasAvatar
+        isOnline
       />
 
       <div className="flex min-h-0 flex-1 flex-col justify-end gap-3 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_1.5rem)] p-4 text-sm">
-        {messages.map(({ sender, text }, index) => (
-          <MessageBubble key={index} isOwn={sender === 'agent'}>
+        {messages.map(({ id, sender, text }) => (
+          <MessageBubble key={id} isOwn={sender === 'agent'}>
             {text}
           </MessageBubble>
         ))}

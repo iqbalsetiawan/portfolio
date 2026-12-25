@@ -7,11 +7,25 @@ import Hero from '@/components/Hero.astro';
 import OtherWork from '@/components/OtherWork.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import Skills from '@/components/Skills.astro';
-import { profile } from '@/data/profile';
+import { profile, socialLinks } from '@/data/profile';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.title,
+  address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
+  sameAs: socialLinks.map(({ href }) => href),
+  ...(Astro.site && { url: Astro.site.href }),
+};
 ---
 
-<BaseLayout title={`${profile.name}, ${profile.title}`} description={profile.headline}>
+<BaseLayout
+  title={`${profile.name}, ${profile.title}`}
+  description={profile.headline}
+  structuredData={person}
+>
   <SiteHeader />
   <main id="main" class="site-container pb-24 sm:pb-32 print:hidden">
     <Hero />
@@ -22,6 +36,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     <Contact />
   </main>
   <div class="hidden print:block">
-    <CvDocument />
+    <CvDocument titleAs="p" />
   </div>
 </BaseLayout>

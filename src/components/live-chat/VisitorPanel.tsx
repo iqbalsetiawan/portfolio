@@ -1,4 +1,5 @@
 import { type RefObject, type SubmitEvent, useEffect, useRef } from 'react';
+import { chatDemo } from '@/data/chat';
 import MessageBubble from './MessageBubble';
 import PanelHeader from './PanelHeader';
 import TypingDots from './TypingDots';
@@ -62,19 +63,24 @@ export default function VisitorPanel({
         aria-label="Conversation"
         className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain p-4 text-sm *:first:mt-auto"
       >
-        {messages.map(({ sender, text, link }, index) => (
-          <div key={index} className="flex flex-col">
+        {messages.map(({ id, sender, text, link }, index) => (
+          <div key={id} className="flex flex-col">
             <MessageBubble isOwn={sender === 'visitor'}>
               <span className="sr-only">{sender === 'visitor' ? 'You: ' : 'Agent: '}</span>
               {text}
               {link && (
-                <a href={link.href} className="mt-2 block w-fit link">
+                <a
+                  href={link.href}
+                  className="touch-target mt-2 block w-fit link hover:text-ink hover:decoration-accent active:text-ink"
+                >
                   {link.label}
                 </a>
               )}
             </MessageBubble>
             {index === lastQuestionIndex && (
-              <span className="mt-1 self-end text-xs">{isLastQuestionRead ? 'Read' : 'Sent'}</span>
+              <span aria-hidden="true" className="mt-1 self-end text-xs">
+                {isLastQuestionRead ? 'Read' : 'Sent'}
+              </span>
             )}
           </div>
         ))}
@@ -84,14 +90,14 @@ export default function VisitorPanel({
       <div
         role="group"
         aria-label="Suggested questions"
-        className="flex shrink-0 gap-2 overflow-x-auto overscroll-x-contain [mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%-1rem),transparent)] px-4 pb-3 sm:flex-col sm:items-start sm:overflow-visible sm:[mask-image:none]"
+        className="flex shrink-0 gap-2 overflow-x-auto overscroll-x-contain [mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%-1rem),transparent)] px-4 pt-1 pb-3 sm:flex-col sm:items-start sm:overflow-visible sm:[mask-image:none]"
       >
         {suggestions.map((question, index) => (
           <button
             key={index}
             type="button"
             onClick={() => ask(question)}
-            className="shrink-0 cursor-pointer touch-manipulation rounded-full border border-line px-3 py-1.5 text-sm text-ink transition-[border-color,scale] duration-150 ease-out hover:border-accent focus-visible:-outline-offset-2 active:scale-97"
+            className="touch-target shrink-0 cursor-pointer touch-manipulation rounded-full border border-line px-3 py-1.5 text-sm text-ink transition-[border-color,scale] duration-150 ease-out hover:border-accent focus-visible:-outline-offset-2 active:scale-97"
           >
             {question}
           </button>
@@ -109,6 +115,7 @@ export default function VisitorPanel({
           name="message"
           enterKeyHint="send"
           aria-label="Message"
+          aria-describedby="chat-input-hint"
           placeholder="Type a message"
           autoComplete="off"
           autoCorrect="off"
@@ -116,13 +123,16 @@ export default function VisitorPanel({
           spellCheck={false}
           value={draft}
           onChange={(event) => typeQuestion(event.target.value)}
-          className="h-10 min-w-0 flex-1 rounded-lg bg-transparent px-2 text-sm text-ink placeholder:text-muted focus-visible:-outline-offset-2 pointer-coarse:text-base"
+          className="h-11 min-w-0 flex-1 rounded-lg bg-transparent px-2 text-sm text-ink placeholder:text-muted focus-visible:-outline-offset-2 pointer-coarse:text-base"
         />
+        <span id="chat-input-hint" className="sr-only">
+          {chatDemo.inputHint}
+        </span>
         <button
           type="submit"
           aria-label="Send"
           aria-disabled={!draft}
-          className="grid size-10 shrink-0 cursor-pointer touch-manipulation place-items-center rounded-full bg-accent text-canvas transition-[opacity,scale] duration-150 ease-out active:scale-97 aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:active:scale-100"
+          className="touch-target grid size-10 shrink-0 cursor-pointer touch-manipulation place-items-center rounded-full bg-accent text-canvas transition-[opacity,scale] duration-150 ease-out active:scale-97 aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:active:scale-100"
         >
           <svg
             viewBox="0 0 16 16"

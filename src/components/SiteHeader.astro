@@ -9,7 +9,7 @@ import ThemeToggle from './ThemeToggle.astro';
     <a
       href="/"
       data-home
-      class="text-ink active:text-accent py-1.5 font-medium transition-colors ease-[ease]"
+      class="text-ink active:text-accent touch-target py-1.5 font-medium transition-colors ease-[ease]"
     >
       {profile.name}
     </a>
@@ -19,7 +19,7 @@ import ThemeToggle from './ThemeToggle.astro';
           <li>
             <a
               href={href}
-              class="hover:text-ink active:text-ink inline-block py-2 transition-colors ease-[ease]"
+              class="hover:text-ink active:text-ink touch-target inline-block py-2 transition-colors ease-[ease]"
             >
               {label}
             </a>
@@ -35,10 +35,28 @@ import ThemeToggle from './ThemeToggle.astro';
       >
         CV
       </a>
-      <div class="sm:hidden">
+      <div data-menu class="sm:hidden">
         <MobileMenu client:media="(max-width: 639px)" />
       </div>
     </div>
+    <noscript>
+      <nav aria-label="Main" class="w-full sm:hidden">
+        <ul class="flex gap-5 text-sm">
+          {navLinks.map(({ label, href }) => (
+            <li>
+              <a href={href} class="touch-target inline-block py-2">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <style is:inline>
+        [data-menu] {
+          display: none;
+        }
+      </style>
+    </noscript>
   </div>
 </header>
 

@@ -1,10 +1,8 @@
-import arjuna from '@/assets/work/arjuna.webp';
-import emildonCrm from '@/assets/work/emildon-crm.webp';
-import emildonLiveChat from '@/assets/work/emildon-livechat.webp';
 import essMobile from '@/assets/work/ess-mobile.webp';
-import garudaRenewables from '@/assets/work/garuda-renewables.webp';
 import kamarMedis from '@/assets/work/kamar-medis.webp';
 import yokke from '@/assets/work/yokke.webp';
+import { figures } from './figures';
+import { garudaLink, screenshots, stacks } from './shared';
 import type { FeaturedProject, OtherProject } from './types';
 
 export const featuredProjects: FeaturedProject[] = [
@@ -17,34 +15,19 @@ export const featuredProjects: FeaturedProject[] = [
     summary:
       'Emildon is a SaaS product suite for businesses. I build the frontend for its Live Chat and CRM apps, and also work on Task Manager and the public landing pages.',
     stack: ['React 19', 'TypeScript', 'Turborepo', 'Zustand', 'TanStack Query', 'Tailwind CSS'],
-    screenshots: [
-      {
-        src: emildonLiveChat,
-        alt: 'Emildon Live Chat agent dashboard with the website chat widget in front of it',
-      },
-      {
-        src: emildonCrm,
-        alt: 'Emildon CRM contact page showing labelled emails',
-      },
-    ],
+    screenshots: [screenshots.emildonLiveChat, screenshots.emildonCrm],
     link: { label: 'emildon.com', href: 'https://www.emildon.com/' },
   },
   {
     slug: 'client-websites',
-    title: '40+ websites for small and medium businesses',
+    title: `${figures.clientSites}+ websites for small and medium businesses`,
     client: 'College of Contract Management (UK)',
     role: 'Front End Developer',
     period: '2026 to present',
-    summary:
-      'Production sites in 25+ industries, in Indonesia and abroad, from build to domain deployment.',
-    stack: ['Astro', 'TypeScript', 'Tailwind CSS', 'SEO'],
-    screenshots: [
-      {
-        src: garudaRenewables,
-        alt: 'Garuda Renewables homepage with a rooftop solar photo and a free quote button',
-      },
-    ],
-    link: { label: 'garudarenewables.com', href: 'https://garudarenewables.com/' },
+    summary: `Production sites in ${figures.siteIndustries}+ industries, in Indonesia and abroad, from build to domain deployment.`,
+    stack: stacks.clientSites,
+    screenshots: [screenshots.garudaRenewables],
+    link: garudaLink,
   },
   {
     slug: 'arjuna',
@@ -54,13 +37,8 @@ export const featuredProjects: FeaturedProject[] = [
     period: 'Jul 2024 to May 2025',
     summary:
       'Arjuna is the HRMS mobile app for CIMB Niaga employees. I owned the module for personal, home, and vehicle loans.',
-    stack: ['Flutter', 'Dart', 'GetX', 'Provider', 'Dio', 'Hive', 'Firebase Cloud Messaging'],
-    screenshots: [
-      {
-        src: arjuna,
-        alt: 'Three Arjuna screens: My Benefit, Staff Loan, and the loan submission list',
-      },
-    ],
+    stack: stacks.arjuna,
+    screenshots: [screenshots.arjuna],
   },
 ];
 
@@ -79,8 +57,7 @@ export const otherProjects: OtherProject[] = [
     client: 'Assist.id',
     role: 'Front End Developer, then Product Lead',
     period: '2019 to 2022',
-    summary:
-      'A React web app that runs day-to-day operations for multi-branch clinics. I built major modules and 30+ reports, then led a team of 6 on the Enterprise version.',
+    summary: `A React web app that runs day-to-day operations for multi-branch clinics. I built major modules and ${figures.reports}+ reports, then led a team of ${figures.teamSize} on the Enterprise version.`,
     screenshot: { src: kamarMedis, alt: 'Kamar Medis clinic dashboard with patient counts' },
   },
   {
@@ -88,8 +65,7 @@ export const otherProjects: OtherProject[] = [
     client: 'Hasnur Group',
     role: 'Flutter Developer, freelance',
     period: '2024',
-    summary:
-      'A Flutter employee self-service app with 10+ forms, including business trip requests with automatic cost calculation.',
+    summary: `A Flutter employee self-service app with ${figures.essForms}+ forms, including business trip requests with automatic cost calculation.`,
     screenshot: { src: essMobile, alt: 'ESS Mobile attendance charts and location check-in' },
   },
 ];

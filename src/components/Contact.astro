@@ -1,4 +1,5 @@
 ---
+import { copy } from '@/data/copy';
 import { profile, socialLinks } from '@/data/profile';
 import ContactMascot from './ContactMascot';
 import ExternalLink from './ExternalLink.astro';
@@ -9,25 +10,21 @@ import Section from './Section.astro';
   <div class="mb-4 h-20">
     <ContactMascot client:visible />
   </div>
-  <p class="text-lg leading-6">Send me an email, or find me on LinkedIn and GitHub.</p>
+  <p class="text-lg leading-6">{copy.contactIntro}</p>
   <a
     href={`mailto:${profile.email}`}
-    class="link mt-2 inline-block max-w-full text-xl font-medium tracking-tight wrap-anywhere sm:text-3xl"
+    class="link touch-target mt-2 inline-block max-w-full text-xl font-medium tracking-tight wrap-anywhere sm:text-3xl"
   >
     {profile.email}
   </a>
   <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-3">
     {socialLinks.map(({ label, href }) => (
       <li>
-        <ExternalLink href={href} class="inline-block py-1">
-          {label}
-        </ExternalLink>
+        <ExternalLink href={href} label={label} class="py-1" />
       </li>
     ))}
     <li>
-      <ExternalLink href={profile.resumeUrl} class="inline-block py-1">
-        Resume
-      </ExternalLink>
+      <ExternalLink href={profile.resumeUrl} label="Resume" class="py-1" />
     </li>
   </ul>
 </Section>

@@ -69,7 +69,7 @@ export default function AgentMascot({ isTyping, focusRef }: AgentMascotProps) {
         ref={buttonRef}
         type="button"
         onClick={() => setIsWaving(true)}
-        className="block cursor-pointer touch-manipulation rounded-lg transition-[scale] duration-150 ease-out active:scale-97"
+        className="touch-target block cursor-pointer touch-manipulation rounded-lg transition-[scale] duration-150 ease-out active:scale-97"
       >
         <span className="sr-only">Say hi to the mascot</span>
         <MascotFigure

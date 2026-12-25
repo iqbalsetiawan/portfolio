@@ -1,15 +1,24 @@
 ---
 interface Props {
   href: string;
+  label: string;
   class?: string;
 }
 
-const { href, class: className } = Astro.props;
+const { href, label, class: className } = Astro.props;
 ---
 
-<a href={href} target="_blank" rel="noopener" class:list={['link', className]}>
-  <slot />
-  <span aria-hidden="true" class="text-accent">
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  class:list={['group/link link touch-target inline-block', className]}
+>
+  {label}
+  <span
+    aria-hidden="true"
+    class="text-accent ml-1 inline-block transition-[translate] duration-150 ease-out motion-safe:group-hover/link:translate-x-0.5 motion-safe:group-hover/link:-translate-y-0.5"
+  >
     ↗
   </span>
   <span class="sr-only">(opens in a new tab)</span>

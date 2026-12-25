@@ -62,10 +62,9 @@ import Section from './Section.astro';
               {link && (
                 <ExternalLink
                   href={link.href}
-                  class="relative z-1 inline-block min-w-0 py-1 wrap-anywhere"
-                >
-                  {link.label}
-                </ExternalLink>
+                  label={link.label}
+                  class="relative z-1 min-w-0 py-1 wrap-anywhere"
+                />
               )}
             </p>
           </article>
