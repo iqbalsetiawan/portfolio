@@ -3,3 +3,5 @@ dist/
 pnpm-lock.yaml
 CLAUDE.md
 docs/
+AGENTS.md
+DESIGN.md
